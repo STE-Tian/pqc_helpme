@@ -1,0 +1,16 @@
+version: 1
+btc_reversal:
+  symbol: BTCUSDT
+  r24: -0.05
+  r7d: -0.12
+  oversold_rsi: 30
+  confirmed_rsi: 35
+  rvol: 1.2
+  buy_ratio: 0.55
+  cooldown_hours: 4
+stock_momentum:
+  symbols: [ARQQ, LAES, NET, IBM, CRWD, PANW, FTNT]
+  observe_only: [IONQ, QBTS, RGTI]
+  benchmark: QQQ
+  r15: 0.015
+  rvol: 2

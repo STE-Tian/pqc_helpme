@@ -1,0 +1,9 @@
+max_drawdown: 0.08
+daily_loss: 0.02
+per_trade_loss: 0.005
+stock_total: 0.30
+stock_single: 0.15
+btc_total: 0.20
+total_exposure: 0.50
+daily_entries: 6
+live_order_usd: 25

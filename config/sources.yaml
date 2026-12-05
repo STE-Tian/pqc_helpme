@@ -1,0 +1,3 @@
+allowed_domains: [www.nist.gov, www.cisa.gov, www.sec.gov, eprint.iacr.org, bitcoin.org]
+cache_seconds: 900
+timeout_seconds: 8

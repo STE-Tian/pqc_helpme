@@ -1,0 +1,31 @@
+{
+  "strategy": "btc_reversal",
+  "status": "REJECTED",
+  "qualified": false,
+  "folds": [],
+  "reason": [
+    "MINIMUM_500_TRAIN_100_OOS_NOT_MET",
+    "THREE_VALID_ROLLING_FOLDS_NOT_MET",
+    "PORTFOLIO_INCREMENT_AND_FORWARD_PAPER_QUALIFICATION_REQUIRED"
+  ],
+  "candidate_count": 214,
+  "class_counts": {
+    "2": 188,
+    "1": 21,
+    "0": 5
+  },
+  "diagnostic_only": {
+    "status": "REJECTED_FOR_PRODUCTION",
+    "train_samples": 128,
+    "test_samples": 43,
+    "lightgbm_log_loss": 0.20974091156620872,
+    "logistic_log_loss": 0.21035742421970324,
+    "net_return_regression_mae": 0.006159463420655315,
+    "calibration": "NOT_QUALIFIED_INSUFFICIENT_SAMPLE",
+    "artifact_sha256": "59103e2007fbc26fe63613a9bfc73f83fa125b48d5155db6cb15a2771bc12d01"
+  },
+  "feature_schema_sha256": "a564b729405caf6ae2066b6d01fee47c56eed78002138d6075295d4953b1f2ee"
+}
+
+C:\Users\Admin\Documents\Codex\2026-12-04\alphapulse-ai-development-spec-md-alphapulse\outputs\alphapulse-ai\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:451: OptimizeWarning: Unknown solver options: iprint
+  opt_res = optimize.minimize(

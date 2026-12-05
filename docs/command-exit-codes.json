@@ -1,0 +1,35 @@
+[
+  {
+    "name": "compose",
+    "command": [
+      "docker",
+      "compose",
+      "up",
+      "-d",
+      "--build"
+    ],
+    "returncode": 0
+  },
+  {
+    "name": "train",
+    "command": [
+      "uv",
+      "run",
+      "alphapulse",
+      "train",
+      "--strategy",
+      "btc_reversal"
+    ],
+    "returncode": 0
+  },
+  {
+    "name": "pytest",
+    "command": [
+      "uv",
+      "run",
+      "pytest",
+      "-q"
+    ],
+    "returncode": 0
+  }
+]

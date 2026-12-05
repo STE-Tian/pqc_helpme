@@ -1,0 +1,22 @@
+{
+  "ui_http": 200,
+  "visited_tabs": [
+    "BTC 反转",
+    "股票动量",
+    "持仓与订单",
+    "研究与回测",
+    "AI 情报",
+    "风控与诊断"
+  ],
+  "page_errors": [],
+  "live_armed": false,
+  "arm_live_status": 409,
+  "worker_health": {
+    "status": "OK",
+    "at": 1796373986.3471045,
+    "live": "BLOCKED",
+    "stocks": "HISTORY_AND_ACCOUNT_UNVERIFIED"
+  },
+  "quote_source": "Binance public REST",
+  "quote_age": 3.3989834785461426
+}

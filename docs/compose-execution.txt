@@ -1,0 +1,202 @@
+#1 [internal] load local bake definitions
+#1 reading from stdin 3.15kB done
+#1 DONE 0.0s
+
+#2 [ui internal] load build definition from Dockerfile
+#2 transferring dockerfile: 395B done
+#2 DONE 0.0s
+
+#3 [api internal] load build definition from Dockerfile
+#3 transferring dockerfile: 599B done
+#3 DONE 0.0s
+
+#4 [api internal] load metadata for docker.io/library/python:3.12.10-slim
+#4 DONE 0.0s
+
+#5 [api internal] load .dockerignore
+#5 transferring context: 126B done
+#5 DONE 0.0s
+
+#6 [ui internal] load .dockerignore
+#6 transferring context: 2B done
+#6 DONE 0.0s
+
+#7 [worker  1/12] FROM docker.io/library/python:3.12.10-slim@sha256:fd95fa221297a88e1cf49c55ec1828edd7c5a428187e67b5d1805692d11588db
+#7 resolve docker.io/library/python:3.12.10-slim@sha256:fd95fa221297a88e1cf49c55ec1828edd7c5a428187e67b5d1805692d11588db 0.0s done
+#7 DONE 0.0s
+
+#8 [scheduler internal] load build context
+#8 transferring context: 2.45kB done
+#8 DONE 0.0s
+
+#9 [migrate  9/12] COPY alembic.ini ./
+#9 CACHED
+
+#10 [migrate  7/12] RUN uv sync --frozen --no-dev
+#10 CACHED
+
+#11 [migrate 11/12] COPY config ./config
+#11 CACHED
+
+#12 [migrate  2/12] RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 && rm -rf /var/lib/apt/lists/*
+#12 CACHED
+
+#13 [migrate  4/12] WORKDIR /app
+#13 CACHED
+
+#14 [migrate  6/12] COPY src ./src
+#14 CACHED
+
+#15 [migrate  8/12] COPY migrations ./migrations
+#15 CACHED
+
+#16 [migrate 10/12] COPY scripts ./scripts
+#16 CACHED
+
+#17 [migrate  3/12] RUN pip install --no-cache-dir uv==0.6.17
+#17 CACHED
+
+#18 [migrate  5/12] COPY pyproject.toml uv.lock ./
+#18 CACHED
+
+#19 [migrate 12/12] RUN useradd -u 1000 -m app && chmod +x scripts/*.sh
+#19 CACHED
+
+#20 [migrate] exporting to image
+#20 exporting layers done
+#20 exporting manifest sha256:c4d48ab48d0589041805dca5edcebdfc194318f2457c776b5b1e037a226e4390 done
+#20 exporting config sha256:3b70fe32e9fb5f3108f26192068a960736b1f3930c5f0f499176bf22917c05a2 0.0s done
+#20 exporting attestation manifest sha256:a3a106f3f19e1143dfc976dc381b1c11a2d9432beaf4feff29ebe1b5980412ca
+#20 ...
+
+#21 [ui internal] load build context
+#21 transferring context: 193.41kB 0.1s done
+#21 DONE 0.1s
+
+#22 [ui stage-1 2/4] WORKDIR /ui
+#22 CACHED
+
+#23 [ui build 6/8] RUN npm ci
+#23 CACHED
+
+#24 [ui build 7/8] COPY . .
+#24 CACHED
+
+#25 [ui build 8/8] RUN npm run build
+#25 CACHED
+
+#26 [ui build 2/8] COPY build_runtime.py /tmp/build_runtime.py
+#26 CACHED
+
+#27 [ui build 5/8] COPY package*.json ./
+#27 CACHED
+
+#28 [ui build 3/8] RUN python /tmp/build_runtime.py
+#28 CACHED
+
+#29 [ui build 4/8] WORKDIR /app
+#29 CACHED
+
+#30 [ui stage-1 3/4] COPY --from=build /app/dist ./dist
+#30 CACHED
+
+#31 [ui stage-1 4/4] COPY server.py ./server.py
+#31 CACHED
+
+#20 [migrate] exporting to image
+#20 exporting attestation manifest sha256:a3a106f3f19e1143dfc976dc381b1c11a2d9432beaf4feff29ebe1b5980412ca 0.0s done
+#20 exporting manifest list sha256:fc445257f426d14919fde0102dac4e338fa22ae7045a4fd4389c11695dc5d34b 0.0s done
+#20 naming to docker.io/library/alphapulse-ai-migrate:latest done
+#20 unpacking to docker.io/library/alphapulse-ai-migrate:latest
+#20 unpacking to docker.io/library/alphapulse-ai-migrate:latest 0.0s done
+#20 DONE 0.2s
+
+#32 [worker] exporting to image
+#32 exporting layers done
+#32 exporting manifest sha256:3c632779d439663032081b26ffe91afeed20b993a97264f1ca43822c82a24bf2 done
+#32 exporting config sha256:178012f7479222e5b9c73a5ba7f8093784b1a3c257d838a9ca7988e3b8c426ab done
+#32 exporting attestation manifest sha256:177ffb85573f58491aaec56c4a0c17d32d6eafeff892a72f400fd0a8c623ad06 0.1s done
+#32 exporting manifest list sha256:435fc3cda0b9b1ee8af9b750c2bd3c1a8159c0a106fab6d363b3fcc17570f87f 0.0s done
+#32 naming to docker.io/library/alphapulse-ai-worker:latest 0.0s done
+#32 unpacking to docker.io/library/alphapulse-ai-worker:latest 0.0s done
+#32 DONE 0.2s
+
+#33 [api] exporting to image
+#33 exporting layers done
+#33 exporting manifest sha256:dd1bfe1c70d8c83f9899550d28f9633252f48f4958680368b70b95f22b0c6695 done
+#33 exporting config sha256:20a29fe665695ce8078d8826b135866212ebe815e47d499b39270e9d1088e86a 0.0s done
+#33 exporting attestation manifest sha256:91c62f9228d38d4cea1b0af6b2d27d603417fee7cf5925601810d809c8c0788b 0.0s done
+#33 exporting manifest list sha256:53a51d96ff55042d2e51ff1abf927c5d894ea201a9d6638429fb507b7b8ef889 0.0s done
+#33 naming to docker.io/library/alphapulse-ai-api:latest 0.0s done
+#33 unpacking to docker.io/library/alphapulse-ai-api:latest 0.0s done
+#33 DONE 0.2s
+
+#34 [scheduler] exporting to image
+#34 exporting layers done
+#34 exporting manifest sha256:483be923b46537a8cf21b23a8b3cffa8feae69dd4da81a7fabc84f1953b6782e 0.0s done
+#34 exporting config sha256:291eb322e36da20439ddf7a981cd2cf1b2f4cbf532646a17a2b4577cc611ceef done
+#34 exporting attestation manifest sha256:7447c19bb7e3caa759e385e744aacde2bb0f2c1c6e6fad879f26704691ebf14b 0.0s done
+#34 exporting manifest list sha256:e01a102787e7c6fae117b11341ec764e1ce854053b66963239bdeacd579beafd 0.0s done
+#34 naming to docker.io/library/alphapulse-ai-scheduler:latest done
+#34 unpacking to docker.io/library/alphapulse-ai-scheduler:latest 0.0s done
+#34 DONE 0.2s
+
+#35 [ui] exporting to image
+#35 exporting layers done
+#35 exporting manifest sha256:ad28f84f7f0f7aa01d45b3960dbcde9c4eda027fb3609bda2b2cfb99b7032fe9 0.0s done
+#35 exporting config sha256:2492622c7543e63f173455d7af1d8dd39bd57051648f08879423f29044a5ef0b done
+#35 exporting attestation manifest sha256:8419ad029557812108454b7be567cdadd90bba589f0e99d2e08c3630ab26ef3e 0.0s done
+#35 exporting manifest list sha256:5cd072189d36de432c761e364ff61c672a95ccd0e233947161bdb7cf55866364 0.0s done
+#35 naming to docker.io/library/alphapulse-ai-ui:latest done
+#35 unpacking to docker.io/library/alphapulse-ai-ui:latest 0.0s done
+#35 DONE 0.1s
+
+#36 [worker] resolving provenance for metadata file
+#36 DONE 0.1s
+
+#37 [ui] resolving provenance for metadata file
+#37 DONE 0.0s
+
+#38 [scheduler] resolving provenance for metadata file
+#38 DONE 0.1s
+
+#39 [migrate] resolving provenance for metadata file
+#39 DONE 0.1s
+
+#40 [api] resolving provenance for metadata file
+#40 DONE 0.0s
+
+ Image alphapulse-ai-worker Building 
+ Image alphapulse-ai-api Building 
+ Image alphapulse-ai-migrate Building 
+ Image alphapulse-ai-scheduler Building 
+ Image alphapulse-ai-ui Building 
+ Image alphapulse-ai-migrate Built 
+ Image alphapulse-ai-api Built 
+ Image alphapulse-ai-ui Built 
+ Image alphapulse-ai-worker Built 
+ Image alphapulse-ai-scheduler Built 
+ Container alphapulse-ai-worker-1 Running 
+ Container alphapulse-ai-ui-1 Running 
+ Container alphapulse-ai-api-1 Running 
+ Container alphapulse-ai-db-1 Running 
+ Container alphapulse-ai-redis-1 Running 
+ Container alphapulse-ai-scheduler-1 Running 
+ Container alphapulse-ai-init-1 Starting 
+ Container alphapulse-ai-init-1 Started 
+ Container alphapulse-ai-init-1 Waiting 
+ Container alphapulse-ai-init-1 Waiting 
+ Container alphapulse-ai-init-1 Exited 
+ Container alphapulse-ai-init-1 Exited 
+ Container alphapulse-ai-db-1 Waiting 
+ Container alphapulse-ai-db-1 Healthy 
+ Container alphapulse-ai-migrate-1 Starting 
+ Container alphapulse-ai-migrate-1 Started 
+ Container alphapulse-ai-migrate-1 Waiting 
+ Container alphapulse-ai-migrate-1 Waiting 
+ Container alphapulse-ai-migrate-1 Waiting 
+ Container alphapulse-ai-migrate-1 Exited 
+ Container alphapulse-ai-migrate-1 Exited 
+ Container alphapulse-ai-api-1 Waiting 
+ Container alphapulse-ai-migrate-1 Exited 
+ Container alphapulse-ai-api-1 Healthy 
